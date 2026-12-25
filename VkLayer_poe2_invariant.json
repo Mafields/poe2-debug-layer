@@ -1,0 +1,11 @@
+{
+  "file_format_version": "1.2.0",
+  "layer": {
+    "name": "VK_LAYER_POE2_invariant_position",
+    "type": "GLOBAL",
+    "library_path": "./libVkLayer_poe2_invariant.so",
+    "api_version": "1.4.350",
+    "implementation_version": "1",
+    "description": "Diagnostic: marks vertex Position outputs Invariant"
+  }
+}
