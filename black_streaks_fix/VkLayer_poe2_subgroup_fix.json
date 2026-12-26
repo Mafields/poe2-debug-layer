@@ -1,0 +1,11 @@
+{
+  "file_format_version": "1.2.0",
+  "layer": {
+    "name": "VK_LAYER_POE2_subgroup_fix",
+    "type": "GLOBAL",
+    "library_path": "./libVkLayer_poe2_subgroup_fix.so",
+    "api_version": "1.4.350",
+    "implementation_version": "1",
+    "description": "Makes PoE2 particle shaders see their real subgroup size (black streaks fix)"
+  }
+}

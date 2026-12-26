@@ -36,3 +36,6 @@ Optional: `POE2INV_LOG=/path/to/file.log` logs how many shaders were patched.
 
 ## Remove
 Clear the launch options and delete the two files.
+
+## Black streaks fix
+[black_streaks_fix](black_streaks_fix/README.md) is a separate layer for the flickering black streaks around the character during the Shroud skill, with notes on the cause.

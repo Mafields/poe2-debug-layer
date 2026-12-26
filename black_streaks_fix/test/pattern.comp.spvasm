@@ -1,0 +1,43 @@
+OpCapability Shader
+OpCapability GroupNonUniform
+OpMemoryModel Logical GLSL450
+OpEntryPoint GLCompute %main "main" %sz %id
+OpExecutionMode %main LocalSize 64 1 1
+OpDecorate %sz BuiltIn SubgroupSize
+OpDecorate %id BuiltIn LocalInvocationIndex
+OpDecorate %arr ArrayStride 4
+OpMemberDecorate %st 0 Offset 0
+OpDecorate %st Block
+OpDecorate %buf DescriptorSet 0
+OpDecorate %buf Binding 0
+%void = OpTypeVoid
+%fn = OpTypeFunction %void
+%u = OpTypeInt 32 0
+%pi = OpTypePointer Input %u
+%sz = OpVariable %pi Input
+%id = OpVariable %pi Input
+%arr = OpTypeRuntimeArray %u
+%st = OpTypeStruct %arr
+%ps = OpTypePointer StorageBuffer %st
+%pu = OpTypePointer StorageBuffer %u
+%buf = OpVariable %ps StorageBuffer
+%zero = OpConstant %u 0
+%two = OpConstant %u 2
+%sem = OpConstant %u 264
+%n = OpConstant %u 32
+%bool = OpTypeBool
+%main = OpFunction %void None %fn
+%l = OpLabel
+%a = OpLoad %u %sz
+%i = OpLoad %u %id
+%w = OpUGreaterThan %bool %n %a
+OpSelectionMerge %e None
+OpBranchConditional %w %t %e
+%t = OpLabel
+OpControlBarrier %two %two %sem
+OpBranch %e
+%e = OpLabel
+%p = OpAccessChain %pu %buf %zero %i
+OpStore %p %a
+OpReturn
+OpFunctionEnd
