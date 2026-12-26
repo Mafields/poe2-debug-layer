@@ -1,0 +1,11 @@
+{
+  "file_format_version": "1.2.0",
+  "layer": {
+    "name": "VK_LAYER_POE2_trail_probe",
+    "type": "GLOBAL",
+    "library_path": "./libVkLayer_poe2_trail_probe.so",
+    "api_version": "1.4.350",
+    "implementation_version": "1",
+    "description": "Diagnostic: list, skip, swap and log shaders while the game runs"
+  }
+}

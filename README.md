@@ -36,3 +36,6 @@ Optional: `POE2INV_LOG=/path/to/file.log` logs how many shaders were patched.
 
 ## Remove
 Clear the launch options and delete the two files.
+
+## Live shader probe
+[live_probe](live_probe/README.md) is a separate debugging tool: it lists shaders and turns them off and on while the game runs, and can log particle data.

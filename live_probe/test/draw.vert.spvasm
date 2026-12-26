@@ -1,0 +1,18 @@
+OpCapability Shader
+OpMemoryModel Logical GLSL450
+OpEntryPoint Vertex %main "main" %pos
+OpName %main "particles_data_read"
+OpDecorate %pos BuiltIn Position
+%void = OpTypeVoid
+%fn = OpTypeFunction %void
+%float = OpTypeFloat 32
+%v4 = OpTypeVector %float 4
+%p = OpTypePointer Output %v4
+%pos = OpVariable %p Output
+%f0 = OpConstant %float 0
+%c = OpConstantComposite %v4 %f0 %f0 %f0 %f0
+%main = OpFunction %void None %fn
+%l = OpLabel
+OpStore %pos %c
+OpReturn
+OpFunctionEnd
