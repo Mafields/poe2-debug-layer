@@ -83,7 +83,7 @@ Not covered: mesh shaders, shader objects and device-generated commands are not 
 - `86f48c21e6b9f05e` draws the black part and `db9d4ae1f7729dc1` the distortion. Both are ribbons through neighbouring particles.
 - They draw what they read. For a couple of frames, some newly spawned particles have a position scaled to about 1% of the right one, which puts them near the world origin and stretches the ribbon.
 - Clamping to the ribbon's own count (`alt 1`), skipping dead or foreign neighbours (`alt 3`) and `barrier` did not help. Skipping segments over 400 units (`alt 2`) removed the streaks.
-- The cause is not known yet. A compute shader that spawns the particles is suspected; whether the fault is in the game or the driver is open.
+- Cause: compute shader `4fb8be04e27f10c0` skips a wait when the reported subgroup size is 32, while the driver builds it 16 wide. `simd 16` and `simd 32` both removed the streaks. Notes and a fix layer are on the branch `black-streaks-fix`.
 
 ## Test and remove
 `test/run_tests.sh` checks skipping and subgroup sizes without the game. `test/live_ribbon.c` checks the logger with a dumped ribbon shader.
