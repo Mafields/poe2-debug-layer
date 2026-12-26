@@ -6,7 +6,7 @@ Thin yellow-green lines flash across the screen for a few frames while a poison 
 
 This folder has a small Vulkan layer that works around it in the Vulkan renderer, and notes on the cause.
 
-**Status:** the shader change was tested in game with a debugging tool: lines, gone, lines again when switched off. This layer makes the same change by itself and passes its offline tests, but **has not been run in game yet**.
+**Status:** the shader change was tested in game with a debugging tool: lines, gone, lines again when switched off. This layer makes the same change by itself. It passes its offline tests, and in a first short run in game (26 Dec 2026, Vulkan, together with the other two fixes) its log showed the shader was changed and no green lines were seen. It has not had a long test yet.
 
 **Use at your own risk.** The layer loads into the game's process. It is not approved by Grinding Gear Games, and nobody can promise how it is treated under their terms. It changes one shader in memory. It does not change game files or read game state.
 
