@@ -6,7 +6,7 @@ Flickering black streaks shoot out from the character while the **Shroud** skill
 
 This folder has a small Vulkan layer that works around it, and notes on the cause.
 
-**Status:** forcing the subgroup size removed the streaks in game (see the table). That was done with a debugging tool; **this clean layer has only been tested offline so far.**
+**Status:** works in game on an Arc B580, together with the striped patches fix: no streaks and no visual problems noticed (one session, 26 Dec 2026). The layer's log showed 25 compute pipelines changed. The dry run has not been tried in game.
 
 **Use at your own risk.** The layer loads into the game's process. It is not approved by Grinding Gear Games, and nobody can promise how it is treated under their terms. It does not change game files or shader code, or read game state.
 
@@ -44,7 +44,7 @@ Recorded particle data: the wrong segments started at slots 16-18, just after th
 Shader hashes (FNV-1a 64 of the SPIR-V): compute `4fb8be04e27f10c0`; the ribbons are drawn by vertex shaders `86f48c21e6b9f05e` (black) and `db9d4ae1f7729dc1` (distortion).
 
 ### Whose bug?
-Most likely the game's. By the Vulkan documentation, a shader that does not ask for varying or required sizes must see the device's reported size, so 32 is the expected answer. Subgroups are only promised to be full if the pipeline asks for it (`REQUIRE_FULL_SUBGROUPS`). What the game asks for is written to this layer's log as `game stage flags`; that has not been read from a real session yet.
+Most likely the game's. By the Vulkan documentation, a shader that does not ask for varying or required sizes must see the device's reported size, so 32 is the expected answer. Subgroups are only promised to be full if the pipeline asks for it (`REQUIRE_FULL_SUBGROUPS`). In a real session, all 336 logged compute pipelines with this kind of check had stage flags 0 and no required size, so the game does not ask for it.
 
 Possible fixes in the game: always wait, or request full subgroups or a required size for these shaders. The driver could also add a workaround for this game.
 
