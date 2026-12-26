@@ -36,3 +36,6 @@ Optional: `POE2INV_LOG=/path/to/file.log` logs how many shaders were patched.
 
 ## Remove
 Clear the launch options and delete the two files.
+
+## Green lines fix
+[green_lines_fix](green_lines_fix/README.md) is a separate layer for the thin green lines that flash across the screen on poison characters, with notes on the cause.

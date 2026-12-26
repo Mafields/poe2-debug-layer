@@ -1,0 +1,11 @@
+{
+  "file_format_version": "1.2.0",
+  "layer": {
+    "name": "VK_LAYER_POE2_poison_source_fix",
+    "type": "GLOBAL",
+    "library_path": "./libVkLayer_poe2_poison_source_fix.so",
+    "api_version": "1.4.350",
+    "implementation_version": "1",
+    "description": "Ignores an empty poison spread source position in PoE2 (green lines fix)"
+  }
+}

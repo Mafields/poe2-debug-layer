@@ -1,0 +1,61 @@
+; Same decision as the game's shader, written for this test. Units digit: 1 = start at the source, 2 = at the emitter.
+; Tens digit: the same check on another position, which the layer must not touch.
+OpCapability Shader
+%ext = OpExtInstImport "GLSL.std.450"
+OpMemoryModel Logical GLSL450
+OpEntryPoint GLCompute %main "main"
+OpExecutionMode %main LocalSize 1 1 1
+OpMemberName %inst 0 "other_position"
+OpMemberName %inst 1 "dynamic_poisonSpreadSourcePosition"
+OpMemberDecorate %inst 0 Offset 0
+OpMemberDecorate %inst 1 Offset 16
+OpDecorate %arr ArrayStride 32
+OpMemberDecorate %top 0 Offset 0
+OpMemberDecorate %top 1 Offset 16
+OpMemberDecorate %top 2 Offset 32
+OpDecorate %top Block
+OpDecorate %buf DescriptorSet 0
+OpDecorate %buf Binding 0
+%void = OpTypeVoid
+%fn = OpTypeFunction %void
+%bool = OpTypeBool
+%u = OpTypeInt 32 0
+%i = OpTypeInt 32 1
+%f = OpTypeFloat 32
+%v3 = OpTypeVector %f 3
+%i0 = OpConstant %i 0
+%i1 = OpConstant %i 1
+%i2 = OpConstant %i 2
+%u1 = OpConstant %u 1
+%u2 = OpConstant %u 2
+%u10 = OpConstant %u 10
+%far = OpConstant %f 200
+%inst = OpTypeStruct %v3 %v3
+%arr = OpTypeArray %inst %u2
+%top = OpTypeStruct %u %v3 %arr
+%pt = OpTypePointer StorageBuffer %top
+%pv = OpTypePointer StorageBuffer %v3
+%pu = OpTypePointer StorageBuffer %u
+%buf = OpVariable %pt StorageBuffer
+%main = OpFunction %void None %fn
+%l = OpLabel
+%pe = OpAccessChain %pv %buf %i1
+%emitter = OpLoad %v3 %pe
+%po = OpAccessChain %pv %buf %i2 %i1 %i0
+%other = OpLoad %v3 %po
+%ps = OpAccessChain %pv %buf %i2 %i1 %i1
+%source = OpLoad %v3 %ps
+%d = OpFSub %v3 %emitter %source
+%len = OpExtInst %f %ext Length %d
+%use = OpFOrdGreaterThan %bool %len %far
+%d2 = OpFSub %v3 %emitter %other
+%len2 = OpExtInst %f %ext Length %d2
+%use2 = OpFOrdGreaterThan %bool %len2 %far
+%r = OpSelect %u %use %u1 %u2
+%r2 = OpSelect %u %use2 %u1 %u2
+%po2 = OpAccessChain %pu %buf %i0
+%ten = OpIMul %u %r2 %u10
+%sum = OpIAdd %u %ten %r
+OpStore %po2 %sum
+OpReturn
+OpFunctionEnd
